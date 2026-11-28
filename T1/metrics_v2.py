@@ -1,20 +1,25 @@
 """Virtual Embryo Challenge — Task 1 metric panel.
 
-  PRIMARY (these rank models)
+  PRIMARY (these rank models; weights as published on the challenge Evaluation page)
     de_score        did you name the genes that change, and move them the right way, beyond what ranking
                     genes by how highly expressed they already are achieves? Rank-based and sign-split, so
-                    rescaling or negating a prediction is no longer rewarded.
-    de_direction    signed agreement of the change, with the reference expression level partialled out
-    energy_distance full-500-gene-space distributional distance (no PCA blind subspace)
-    mmd_u           unbiased multi-kernel MMD in a truth-fitted PCA space
-    variogram       gene-gene covariance structure — the only term that constrains the joint
+                    rescaling or negating a prediction is no longer rewarded.                       (25%)
+    de_direction    signed agreement of the change, with the reference expression level partialled out (25%)
+    mmd_u           unbiased multi-kernel MMD in a truth-fitted PCA space                               (30%)
+    variogram       gene-gene covariance structure — the only term that constrains the joint            (20%)
+  DIAGNOSTIC (reported, not ranked)
+    energy_distance distributional distance in the full gene space of the supplied files, with no PCA
+                    projection and so no blind subspace. Task 1 is single-cell RNA: for the official
+                    release that is the whole transcriptome (~32k genes), not the 500-gene MERFISH panel
+                    that Tasks 2 and 3 use. The scorer never subsets genes; see issue #3.
   CONSTRAINT (reported, not ranked)
     pb_rel_err      absolute pseudobulk scale — a GATE, since every other term is affine- or scale-free
     variance_ratio  is the submission a population at all, or one cell broadcast?
     composition_JSD cell-type proportions via the frozen probe
     pseudobulk_pearson  kept as a diagnostic only: 0.88 for a do-nothing model, and affine-invariant
 
-Removed: `rbf_mmd` (biased estimator, replaced by `mmd_u`). See ../METRICS_V2.md and common/core_metrics.py.
+Removed: `rbf_mmd` (biased estimator, replaced by `mmd_u`). See common/core_metrics.py, and the
+challenge Evaluation page (https://virtualembryo.ai/challenge/evaluation) for the published weights.
 """
 from __future__ import annotations
 import sys
